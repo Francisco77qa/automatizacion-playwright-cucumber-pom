@@ -67,17 +67,48 @@ npm install
 
 ## Ejecutar los tests
 
+### Por script
+
 ```bash
-npm test                              # todos los escenarios (chromium headless)
-npm run test:headed                   # con navegador visible
-npm run test:firefox                  # en Firefox
-npm run test:webkit                   # en WebKit (motor de Safari)
-npm run test:tags -- "@smoke"         # solo escenarios con tag @smoke
-npm run test:tags -- "@regression"    # solo escenarios con tag @regression
-npm run test:dry-run                  # valida steps sin ejecutar el browser
+npm test                           # todos los escenarios (Chromium headless)
+npm run test:headed                # con navegador visible
+npm run test:chrome                # en Chromium
+npm run test:firefox               # en Firefox
+npm run test:webkit                # en WebKit (motor de Safari)
+npm run test:dry-run               # valida steps sin abrir el browser
 ```
 
-Variables de entorno soportadas:
+### Por tag
+
+```bash
+npm run test:tags -- "@smoke"
+npm run test:tags -- "@regression"
+npm run test:tags -- "@smoke or @regression"
+npm run test:tags -- "not @smoke"
+```
+
+### Por feature o escenario específico
+
+```bash
+# Un feature file completo
+npx cucumber-js features/login.feature
+npx cucumber-js features/cart.feature
+
+# Un escenario puntual por número de línea
+npx cucumber-js features/cart.feature:27
+```
+
+### Combinando navegador y visibilidad
+
+```bash
+# Firefox con navegador visible
+cross-env BROWSER=firefox HEADLESS=false npx cucumber-js
+
+# Solo @smoke en Firefox
+cross-env BROWSER=firefox npm run test:tags -- "@smoke"
+```
+
+### Variables de entorno
 
 | Variable | Valores | Default |
 |---|---|---|
@@ -87,14 +118,32 @@ Variables de entorno soportadas:
 
 ## Reportes
 
-Cucumber genera automáticamente `reports/cucumber-report.html` y `reports/cucumber-report.json`. Para un reporte más visual:
+Cada paso del test genera una captura de pantalla adjunta automáticamente en el reporte.
+Abre siempre los reportes en el **navegador** (no en el IDE) para que las imágenes se rendericen correctamente.
+
+### Reporte básico — `cucumber-report.html`
+
+Se genera automáticamente al correr `npm test`, sin pasos adicionales.
+
+```
+reports/cucumber-report.html
+```
+
+Incluye el resultado de cada escenario y sus pasos con capturas embebidas en base64.
+
+### Reporte visual — `cucumber-report-pretty.html`
+
+Requiere ejecutar un paso extra tras los tests:
 
 ```bash
 npm run report
-# genera reports/cucumber-report-pretty.html
 ```
 
-Los fallos incluyen un screenshot adjunto automáticamente en el reporte HTML.
+```
+reports/cucumber-report-pretty.html
+```
+
+Usa el tema Bootstrap con tabla de métricas, porcentaje de éxito por feature y las capturas integradas en cada paso. Es el reporte recomendado para compartir evidencias.
 
 ## Verificación de tipos
 

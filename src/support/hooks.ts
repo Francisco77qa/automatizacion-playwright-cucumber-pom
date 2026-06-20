@@ -1,4 +1,4 @@
-import { Before, After, BeforeAll, AfterAll, Status } from '@cucumber/cucumber';
+import { Before, After, AfterStep, BeforeAll, AfterAll, Status } from '@cucumber/cucumber';
 import { Browser, BrowserContext, chromium, firefox, webkit } from 'playwright';
 import { CustomWorld } from './world';
 
@@ -19,10 +19,14 @@ Before(async function (this: CustomWorld) {
   this.page = await context.newPage();
 });
 
+AfterStep(async function (this: CustomWorld) {
+  const screenshot = await this.page.screenshot({ fullPage: true });
+  this.attach(screenshot, 'image/png');
+});
+
 After(async function (this: CustomWorld, scenario) {
-  // Si el escenario falla, adjuntamos un screenshot al reporte HTML.
   if (scenario.result?.status === Status.FAILED) {
-    const screenshot = await this.page.screenshot();
+    const screenshot = await this.page.screenshot({ fullPage: true });
     this.attach(screenshot, 'image/png');
   }
   await this.page.close();
