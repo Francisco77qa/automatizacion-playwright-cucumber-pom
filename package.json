@@ -1,0 +1,30 @@
+{
+  "name": "playwright-cucumber-pom",
+  "version": "1.0.0",
+  "description": "Framework de automatización E2E con Playwright + Cucumber (BDD) usando el patrón Page Object Model (POM)",
+  "private": true,
+  "scripts": {
+    "pretest": "rimraf reports",
+    "test": "cucumber-js",
+    "test:tags": "cucumber-js --tags",
+    "test:chrome": "cross-env BROWSER=chromium npm test",
+    "test:firefox": "cross-env BROWSER=firefox npm test",
+    "test:webkit": "cross-env BROWSER=webkit npm test",
+    "test:headed": "cross-env HEADLESS=false npm test",
+    "test:dry-run": "cucumber-js --dry-run",
+    "typecheck": "tsc --noEmit",
+    "report": "node ./scripts/generate-report.js",
+    "postinstall": "playwright install"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.0.1",
+    "@playwright/test": "^1.47.0",
+    "@types/node": "^20.14.0",
+    "cross-env": "^7.0.3",
+    "cucumber-html-reporter": "^7.1.1",
+    "playwright": "^1.47.0",
+    "rimraf": "^6.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.4"
+  }
+}
